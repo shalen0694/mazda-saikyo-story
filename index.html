@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>マツダ最強ストーリー</title>
+
+<style>
+body{
+    background:#111;
+    color:white;
+    font-family:sans-serif;
+    text-align:center;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    color:gold;
+}
+
+#coin{
+    font-size:28px;
+    margin:20px;
+}
+
+button{
+    font-size:24px;
+    padding:15px 30px;
+    border:none;
+    border-radius:12px;
+    background:orange;
+    font-weight:bold;
+}
+
+#result{
+    margin-top:30px;
+    font-size:32px;
+    min-height:80px;
+}
+
+.s{
+    color:gold;
+}
+
+.a{
+    color:#66aaff;
+}
+</style>
+</head>
+<body>
+
+<h1>マツダ最強ストーリー</h1>
+
+<div id="coin">
+🪙 マツダコイン: <span id="coins">5000</span>
+</div>
+
+<button onclick="gacha()">
+1回ガチャ (100コイン)
+</button>
+
+<div id="result">
+ここに結果が表示されます
+</div>
+
+<script>
+
+let coins = 5000;
+
+function gacha(){
+
+    if(coins < 100){
+        document.getElementById("result").innerHTML =
+        "マツダコイン不足";
+        return;
+    }
+
+    coins -= 100;
+
+    document.getElementById("coins").innerText = coins;
+
+    let r = Math.random()*100;
+
+    let text = "";
+    let cls = "";
+
+    if(r < 3){
+        text = "✨S級 松田（限定）";
+        cls = "s";
+    }
+    else if(r < 6){
+        text = "✨S級 山谷（限定）";
+        cls = "s";
+    }
+    else if(r < 9){
+        text = "✨S級 陳（限定）";
+        cls = "s";
+    }
+    else{
+        text = "A級 谷川（一般）";
+        cls = "a";
+    }
+
+    document.getElementById("result").innerHTML =
+    '<span class="'+cls+'">'+text+'</span>';
+}
+
+</script>
+
+</body>
+</html>
